@@ -1,0 +1,161 @@
+/* Reset */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Dynamic theme variables */
+:root {
+    --bg-start: #222;
+    --bg-end: #555;
+    --text-color: #ffffff;
+}
+
+/* Body */
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    color: var(--text-color);
+    transition: background 1s ease;
+}
+/* Particle Canvas */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Layout */
+.container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Titles */
+.title {
+    font-size: 2.8rem;
+}
+
+.subtitle {
+    opacity: 0.8;
+}
+
+/* Mood buttons */
+.mood-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.mood-buttons button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.mood-buttons button:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.4);
+}
+
+/* Visual Effects */
+.visuals {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+/* Waves */
+.wave {
+    position: absolute;
+    bottom: -50px;
+    width: 200%;
+    height: 120px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    animation: moveWave linear infinite;
+}
+
+.wave1 {
+    animation-duration: 12s;
+}
+.wave2 {
+    animation-duration: 18s;
+    opacity: 0.3;
+}
+.wave3 {
+    animation-duration: 25s;
+    opacity: 0.15;
+}
+
+@keyframes moveWave {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Quote */
+.quote-section {
+    max-width: 600px;
+    font-size: 1.2rem;
+    min-height: 60px;
+}
+
+/* Sound toggle */
+.sound-control {
+    font-size: 0.9rem;
+}
+@media (max-width: 768px) {
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .mood-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .mood-buttons button {
+        width: 180px;
+    }
+
+    .visuals {
+        height: 140px;
+    }
+
+    .quote-section {
+        font-size: 1.05rem;
+        padding: 0 10px;
+    }
+}
+
